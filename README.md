@@ -125,10 +125,13 @@ CBR repository (`MasterDataSeeder.php`) and the same weighted hybrid similarity 
 
 ## Deployment
 
-`npm run build` produces a static site in `dist/` that can be hosted anywhere (GitHub Pages,
-Netlify, Vercel, any static server). Asset paths are relative (`base: './'`), so the build also
-works from a sub-path such as `https://<user>.github.io/<repo>/`.
+The live site is published to GitHub Pages at <https://marfelcrisly.github.io/porto-marfel/>.
+`.github/workflows/deploy.yml` type-checks, lints, tests and builds on every push to `main`, then
+publishes `dist/`. One-time setup: **Settings → Pages → Source: GitHub Actions**.
 
-Social previews: `public/og-image.png` (1200×630) is referenced relatively in `index.html`. Some
-platforms only accept absolute URLs, so once the site has a final address, change `og:image` to the
-full URL and add an `og:url` tag.
+`npm run build` produces a plain static site, so `dist/` can also be hosted anywhere else (Netlify,
+Vercel, any static server). Asset paths are relative (`base: './'`), so the build works from a
+sub-path too.
+
+Social previews use `public/og-image.png` (1200×630). `og:image`, `og:url` and the canonical link in
+`index.html` point at the GitHub Pages address; update them if the site moves to another domain.
