@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* Self-hosted variable fonts (latin subsets are selected per unicode-range). */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+
+/* ------------------------------------------------------------------------------------------ */
+/* Design tokens — black, white, electric blue, subtle violet.                                 */
+/* Contrast ratios (WCAG) were computed against --color-void:                                  */
+/*   snow 18.7 · mist 8.8 · fog 5.7 · electric-text 8.6 · violet-text 8.9                        */
+/*   white on electric-deep 4.98 (filled controls)                                             */
+/* ------------------------------------------------------------------------------------------ */
+@theme {
+  --color-void: #030305;
+  --color-ink-900: #08080d;
+  --color-ink-850: #0b0b12;
+  --color-ink-800: #12121c;
+  --color-ink-700: #1a1a28;
+  --color-ink-600: #252536;
+
+  --color-snow: #f2f4f8;
+  --color-mist: #a3a9b8;
+  --color-fog: #80869a;
+
+  --color-electric: #3b7bff;
+  --color-electric-deep: #2d63f5;
+  --color-electric-text: #7ea6ff;
+  --color-violet: #8b5cf6;
+  --color-violet-text: #b49bff;
+
+  /* Status — reserved meaning, always paired with an icon + label. */
+  --color-good: #0aac23;
+  --color-good-text: #53c556;
+  --color-warn: #fbb315;
+
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Base                                                                                        */
+/* ------------------------------------------------------------------------------------------ */
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-snow);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--color-ink-600) var(--color-void);
+    scrollbar-gutter: stable;
+  }
+
+  /* The page holds still while the intro gate is closed or the menu is open. */
+  html.is-loading,
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-electric-deep);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  canvas,
+  svg {
+    display: block;
+  }
+
+  /* Scroll offsets for in-page navigation (header height). */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* When keyboard focus scrolls the page, keep the focused control clear of the fixed header
+     and out of the bottom quarter, where scroll-triggered reveals have not started yet. */
+  :where(a[href], button, input, select, textarea, summary) {
+    scroll-margin-block: 5rem 25vh;
+  }
+
+  /* The hero's controls are already on screen at the top; a bottom margin would nudge the
+     page into the scroll-driven dive and start fading them out. */
+  #top :where(a[href], button) {
+    scroll-margin-bottom: 0;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  dialog {
+    color: inherit;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Components & utilities                                                                      */
+/* ------------------------------------------------------------------------------------------ */
+@utility container-frontier {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  max-width: 96rem;
+}
+
+/* Small uppercase technical labels. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Hairline border helper. */
+@utility hairline {
+  border: 1px solid rgb(255 255 255 / 0.09);
+}
+
+@utility text-balance-pretty {
+  text-wrap: balance;
+}
+
+@utility text-gradient-frontier {
+  background-image: linear-gradient(100deg, var(--color-electric-text) 10%, var(--color-violet-text) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  /* Film grain — a static SVG noise tile; no animation, no layout cost. */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* The frontier light: ambient blue/violet glows anchored to a section. */
+  .frontier-glow {
+    background:
+      radial-gradient(60% 50% at 20% 10%, rgb(59 123 255 / 0.16), transparent 70%),
+      radial-gradient(50% 45% at 85% 30%, rgb(139 92 246 / 0.12), transparent 70%);
+    /* Feather the top and bottom so the glow never ends in a hard seam at a section edge. */
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 70%, transparent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    border-radius: 999px;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 0.35s var(--ease-out-expo),
+      color 0.35s var(--ease-out-expo),
+      border-color 0.35s var(--ease-out-expo),
+      transform 0.35s var(--ease-out-expo);
+  }
+
+  .btn-primary {
+    background: var(--color-snow);
+    color: var(--color-void);
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    color: var(--color-snow);
+  }
+
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-mist);
+  }
+
+  /* Outline display text used in the marquee. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(242 244 248 / 0.55);
+  }
+
+  /* Visually hidden, still announced. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Hero scroll cue: a line that draws down, then retracts. */
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.4s var(--ease-in-out-quart) infinite;
+}
+
+/* No-JS fallback copy (index.html <noscript>). */
+.noscript {
+  max-width: 40rem;
+  margin: 15vh auto;
+  padding: 0 1.5rem;
+  line-height: 1.6;
+}
+
+.noscript a {
+  color: var(--color-electric-text);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Motion preferences — JS animations are additionally gated with gsap.matchMedia().           */
+/* ------------------------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .grain::after {
+    display: none;
+  }
+}
