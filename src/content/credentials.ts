@@ -18,7 +18,7 @@ export interface Credential {
 export const credentials: readonly Credential[] = [
   {
     id: 'meta-data-analysis',
-    date: '2026-04-05',
+    date: '2024-07-01',
     title: 'Data Analysis with Spreadsheets and SQL',
     issuer: 'Meta · Coursera',
     area: 'Data',

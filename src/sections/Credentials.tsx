@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { credentials } from '../content/credentials'
 import { gsap, MQ, useGSAP } from '../lib/gsap'
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const dateFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 const formatDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`))
 
 const sorted = [...credentials].sort((a, b) => a.date.localeCompare(b.date))

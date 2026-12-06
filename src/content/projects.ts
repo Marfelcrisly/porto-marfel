@@ -14,7 +14,7 @@ export const sispak = {
   fullTitle: 'Sispak CBR — Diagnosa Kerusakan Laptop',
   subtitle: 'Laptop fault diagnosis with Case-Based Reasoning',
   year: '2026',
-  context: 'Undergraduate thesis (skripsi)',
+  context: 'Independent project',
   repo: 'https://github.com/Marfelcrisly/sispak-cbr-diagnosa-laptop',
   lede: 'An expert system that reasons from experience. Select the symptoms a laptop shows; it compares them with a base of past cases and recommends the closest fault — and how to fix it.',
   problem:
@@ -319,7 +319,7 @@ export const works: readonly Work[] = [
     id: 'diagnosa-lambung',
     title: 'Diagnosa Lambung',
     year: '2024',
-    kind: 'Expert System · Web App',
+    kind: 'Undergraduate thesis · Expert System',
     summary:
       'An earlier expert system for gastric conditions: a patient’s symptoms are compared with weighted historical cases, and the closest case sets the diagnosis and its similarity percentage.',
     highlights: [
